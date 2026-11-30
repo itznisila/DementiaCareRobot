@@ -1,0 +1,7 @@
+Terminal run the below code
+
+python -m venv venv
+
+venv\Scripts\activate
+
+pip install groq python-dotenv sounddevice soundfile numpy
