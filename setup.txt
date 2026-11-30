@@ -1,0 +1,21 @@
+Terminal run the below code
+
+---------------------------
+Component 3 - Memory Rewinding System setup
+---------------------------
+
+
+python -m venv venv
+
+venv\Scripts\activate
+
+pip install groq python-dotenv sounddevice soundfile numpy
+
+
+---------------------------
+Web app setup
+---------------------------
+
+pip install -r requirements.txt
+python run_web_app.py
+

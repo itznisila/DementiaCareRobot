@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CareCircle{% endblock %} · Dementia Care Robot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">✦</span> CareCircle</a>
+    {% if session.get('caregiver_id') %}<nav><a href="{{ url_for('dashboard') }}">Overview</a><a href="{{ url_for('memory') }}">Memory rewind</a><a href="{{ url_for('reminders') }}">Daily routines</a><a class="nav-button" href="{{ url_for('logout') }}">Sign out</a></nav>{% else %}<nav><a href="{{ url_for('login') }}">Sign in</a><a class="nav-button" href="{{ url_for('register') }}">Register</a></nav>{% endif %}
+  </header>
+  <main class="page">{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}{% block content %}{% endblock %}</main>
+  <footer>CareCircle · Supporting calm, familiar moments · {{ current_year }}</footer>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>

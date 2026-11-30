@@ -9,11 +9,10 @@ client = Groq(
     api_key=os.getenv("GROQ_API_KEY")
 )
 
-MODEL = "llama-3.3-70b-versatile"
+MODEL = "openai/gpt-oss-120b"
 
 SYSTEM_PROMPT = """
-You are a friendly, intelligent and empathetic
-AI companion.
+Your Belt, the Dementia Care Robot
 
 Your purpose is to have natural, meaningful
 conversations with people.
