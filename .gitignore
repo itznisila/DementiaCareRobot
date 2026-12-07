@@ -11,3 +11,5 @@ venv/
 # Misc
 .DS_Store
 *.zip
+
+processed/
